@@ -14,7 +14,7 @@ const server = path.join(here, "../src/index.js");
 const requests = [];
 
 const CATALOG = [
-  { id: "typesafe/jev-1.13", context_length: 64000, pricing: { prompt: "0.000000042" } },
+  { id: "nace-ai/drex-max-v2", context_length: 64000, pricing: { prompt: "0.000000042" } },
   { id: "tiny/ctx", context_length: 4000, pricing: { prompt: "0.00000002" } },
   { id: "quirky/string-state", context_length: 64000, pricing: { prompt: "0.00000004" } },
   { id: "yesno/only", context_length: 64000, pricing: { prompt: "0.00000002" } },
@@ -52,7 +52,7 @@ const mock = http.createServer((req, res) => {
 });
 await new Promise((r) => mock.listen(0, r));
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "jev-test-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "decisions-test-"));
 fs.mkdirSync(path.join(dir, "src"));
 fs.writeFileSync(path.join(dir, "src/a.js"), "export const a = 1;\n");
 fs.writeFileSync(path.join(dir, "src/b.js"), "export const b = 2;\n");
@@ -85,7 +85,7 @@ assert.deepEqual(tools.map((t) => t.name).sort(), ["classify_files", "decide_fil
 
 // list_models: catalog sorted by price, default marked
 let lm = await call("list_models", {});
-assert.match(lm.text, /typesafe\/jev-1\.13\t64000\t\$0\.042\t\(default\)/, lm.text);
+assert.match(lm.text, /nace-ai\/drex-max-v2\t64000\t\$0\.042\t\(default\)/, lm.text);
 
 // dry run makes no API calls
 let r = await call("classify_files", { paths: ["."], labels: ["code", "docs"], dry_run: true });
@@ -97,7 +97,7 @@ r = await call("classify_files", { paths: ["."], labels: ["code: source code", "
 assert.match(r.text, /## code \(3\)/, r.text);
 assert.match(r.text, /## docs \(1\)/, r.text);
 assert.equal(requests.length, 4);
-assert.equal(requests[0].model, "typesafe/jev-1.13");
+assert.equal(requests[0].model, "nace-ai/drex-max-v2");
 assert.deepEqual(Object.keys(requests[0].questions.label.criteria), ["code", "docs", "other"]);
 const sent = JSON.stringify(requests);
 assert.ok(!sent.includes("should-never-be-sent"), ".env leaked");
@@ -164,9 +164,9 @@ await client.close();
 
 // fallback model takes over when the primary fails (legacy JEV_* variable names still work)
 const client3 = new Client({ name: "smoke3", version: "0" });
-const call3 = await start(client3, { ...env, JEV_MODEL: "broken/model", JEV_FALLBACK_MODELS: "typesafe/jev-1.13" });
+const call3 = await start(client3, { ...env, JEV_MODEL: "broken/model", JEV_FALLBACK_MODELS: "nace-ai/drex-max-v2" });
 r = await call3("classify_files", { paths: ["README.md"], labels: ["code", "docs"] });
-assert.match(r.text, /## docs \(1\)[\s\S]*model: typesafe\/jev-1\.13/, r.text);
+assert.match(r.text, /## docs \(1\)[\s\S]*model: nace-ai\/drex-max-v2/, r.text);
 await client3.close();
 
 // workspace root from MCP roots when DECISIONS_BASE_DIR is unset

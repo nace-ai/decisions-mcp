@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "date": "2026-12-17",
+    "corpus": "@modelcontextprotocol/sdk@1.32.1 dist/esm",
+    "files": 87,
+    "approxTokens": 230286,
+    "bugs": 6,
+    "facts": [
+      "calls_fetch",
+      "defines_class",
+      "throws",
+      "uses_timers",
+      "uses_zod",
+      "async_code"
+    ]
+  },
+  "results": [
+    {
+      "model": "nace-ai/drex-max-v2",
+      "locate": {
+        "file1": 6,
+        "file3": 6,
+        "line1": 5,
+        "line3": 5,
+        "cost": 0.08384310000000002,
+        "ms": 37045,
+        "errors": 0,
+        "cases": [
+          {
+            "file": "server/auth/middleware/bearerAuth.js",
+            "bugLine": 49,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "server/auth/middleware/bearerAuth.js:31-70 0.99",
+              "client/middleware.js:31-70 0.72",
+              "client/sse.js:61-100 0.62"
+            ]
+          },
+          {
+            "file": "shared/stdio.js",
+            "bugLine": 27,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "shared/stdio.js:1-40 0.97",
+              "server/stdio.js:31-70 0.72",
+              "client/stdio.js:91-130 0.60"
+            ]
+          },
+          {
+            "file": "shared/protocol.js",
+            "bugLine": 8,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "shared/protocol.js:1-40 0.94",
+              "shared/protocol.js:717-756 0.93",
+              "shared/protocol.js:181-220 0.91"
+            ]
+          },
+          {
+            "file": "server/mcp.js",
+            "bugLine": 702,
+            "fileRank": 1,
+            "lineRank": null,
+            "top": [
+              "server/mcp.js:710-749 0.96",
+              "server/mcp.js:650-689 0.53",
+              "server/mcp.js:31-70 0.19"
+            ]
+          },
+          {
+            "file": "client/sse.js",
+            "bugLine": 117,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "client/sse.js:91-130 1.00",
+              "client/streamableHttp.js:91-130 0.66",
+              "server/webStandardStreamableHttp.js:151-190 0.56"
+            ]
+          },
+          {
+            "file": "shared/auth-utils.js",
+            "bugLine": 27,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "shared/auth-utils.js:1-40 0.99",
+              "server/auth/middleware/bearerAuth.js:1-40 0.96",
+              "examples/server/simpleStreamableHttp.js:516-555 0.83"
+            ]
+          }
+        ]
+      },
+      "facts": {
+        "accuracy": 0.9942528735632183,
+        "macroF1": 0.9708141321044547,
+        "perQuestion": {
+          "calls_fetch": 0.857,
+          "defines_class": 1,
+          "throws": 1,
+          "uses_timers": 1,
+          "uses_zod": 0.968,
+          "async_code": 1
+        },
+        "cost": 0.007868640000000003,
+        "ms": 3255,
+        "errors": 0
+      },
+      "classify": {
+        "accuracy": 0.8591549295774648,
+        "n": 71,
+        "cost": 0.006524880000000003,
+        "ms": 3075,
+        "errors": 0
+      }
+    },
+    {
+      "model": "typesafe/jev-1.13",
+      "locate": {
+        "file1": 6,
+        "file3": 6,
+        "line1": 4,
+        "line3": 5,
+        "cost": 0.06613084799999999,
+        "ms": 18369,
+        "errors": 0,
+        "cases": [
+          {
+            "file": "server/auth/middleware/bearerAuth.js",
+            "bugLine": 49,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "server/auth/middleware/bearerAuth.js:31-70 0.96",
+              "examples/server/demoInMemoryOAuthProvider.js:91-130 0.60",
+              "client/middleware.js:31-70 0.59"
+            ]
+          },
+          {
+            "file": "shared/stdio.js",
+            "bugLine": 27,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "shared/stdio.js:1-40 0.84",
+              "server/stdio.js:1-40 0.52",
+              "client/stdio.js:61-100 0.50"
+            ]
+          },
+          {
+            "file": "shared/protocol.js",
+            "bugLine": 8,
+            "fileRank": 1,
+            "lineRank": 2,
+            "top": [
+              "shared/protocol.js:181-220 0.75",
+              "shared/protocol.js:1-40 0.71",
+              "shared/protocol.js:717-756 0.71"
+            ]
+          },
+          {
+            "file": "server/mcp.js",
+            "bugLine": 702,
+            "fileRank": 1,
+            "lineRank": null,
+            "top": [
+              "server/mcp.js:710-749 0.76",
+              "server/mcp.js:620-659 0.25",
+              "server/mcp.js:31-70 0.18"
+            ]
+          },
+          {
+            "file": "client/sse.js",
+            "bugLine": 117,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "client/sse.js:91-130 0.96",
+              "server/webStandardStreamableHttp.js:151-190 0.75",
+              "server/middleware/hostHeaderValidation.js:31-70 0.56"
+            ]
+          },
+          {
+            "file": "shared/auth-utils.js",
+            "bugLine": 27,
+            "fileRank": 1,
+            "lineRank": 1,
+            "top": [
+              "shared/auth-utils.js:1-40 0.92",
+              "client/auth.js:241-280 0.71",
+              "server/auth/middleware/bearerAuth.js:1-40 0.69"
+            ]
+          }
+        ]
+      },
+      "facts": {
+        "accuracy": 0.9770114942528736,
+        "macroF1": 0.9148617511520737,
+        "perQuestion": {
+          "calls_fetch": 0.571,
+          "defines_class": 1,
+          "throws": 1,
+          "uses_timers": 0.95,
+          "uses_zod": 0.968,
+          "async_code": 1
+        },
+        "cost": 0.006411426000000002,
+        "ms": 1706,
+        "errors": 0
+      },
+      "classify": {
+        "accuracy": 0.8732394366197183,
+        "n": 71,
+        "cost": 0.005273352000000002,
+        "ms": 1439,
+        "errors": 0
+      }
+    }
+  ]
+}

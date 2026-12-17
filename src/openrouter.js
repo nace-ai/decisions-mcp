@@ -1,8 +1,8 @@
 import { env } from "./env.js";
 
-// Decision models (Jev, Clef, Mercury Decide, ...) return typed choices with probabilities, not text,
+// Decision models (Drex and the others on OpenRouter) return typed choices with probabilities, not text,
 // and are served only by OpenRouter's Decisions API (not chat/completions).
-const DEFAULT_MODEL = "typesafe/jev-1.13";
+const DEFAULT_MODEL = "nace-ai/drex-max-v2";
 // Used when OpenRouter doesn't report a context length for the model.
 const DEFAULT_CONTEXT = 32_768;
 

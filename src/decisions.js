@@ -81,7 +81,7 @@ function normalizeAnswer(a) {
   return { value: a.choice ?? null, confidence: +(Number(a.confidence) || 0).toFixed(2) };
 }
 
-/** Ask typed questions about each file (one Jev request per file). Returns rows [{file, answers} | {file, error}]. */
+/** Ask typed questions about each file (one decision request per file). Returns rows [{file, answers} | {file, error}]. */
 export async function decideFiles({ files, questions, instructions, maxCharsPerFile = 12000, model, signal, onProgress }) {
   const cfg = config();
   const stats = newStats();
