@@ -25,26 +25,9 @@ const arg = (name, def) => {
   return i > 0 ? process.argv[i + 1] : def;
 };
 
-// Distinct models only (":free" and "~…-latest" aliases left out).
-const DEFAULT_MODELS = [
-  "typesafe/jev-1.13",
-  "cloudflare/clef",
-  "cloudflare/clef-flash",
-  "cloudflare/clef-omni",
-  "inception/mercury-decide",
-  "liquid/d1",
-  "microsoft/microsoft-decision-1",
-  "perplexity/pplx-decider-v1.1-27b",
-  "nace-ai/drex-v2.0",
-  "nace-ai/drex-v1.5",
-  "upstage/solar-decide-flash",
-  "upstage/solar-decide",
-  "openai/gpt-6-luna-decisions",
-  "togethercomputer/tev1-4b-experimental",
-  "jaredpalmer/kev-4b",
-  "scaledown/classify-1",
-  "respan/span-01-lite",
-];
+// The default model. Compare others with --models, e.g. --models nace-ai/drex-max-v2,<other-id>
+// (ids from list_models; ":free" and "~…-latest" aliases are duplicates of a listed model).
+const DEFAULT_MODELS = ["nace-ai/drex-max-v2"];
 const models = arg("models", DEFAULT_MODELS.join(",")).split(",").map((s) => s.trim());
 const tasks = new Set(arg("tasks", "locate,facts,classify").split(","));
 const parallel = Number(arg("parallel", 4));

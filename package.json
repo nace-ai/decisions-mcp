@@ -1,7 +1,7 @@
 {
   "name": "decisions-mcp",
-  "version": "0.4.0",
-  "description": "MCP server that lets any AI coding agent scan huge codebases with OpenRouter decision models (Jev, Clef, Mercury Decide, \u2026) \u2014 locate bugs from symptoms, classify and filter files \u2014 without burning its own context",
+  "version": "0.5.0",
+  "description": "MCP server that lets any AI coding agent scan huge codebases with Drex, Nace's decision model, on OpenRouter: locate bugs from symptoms, classify and filter files without burning its own context",
   "type": "module",
   "bin": {
     "decisions-mcp": "src/index.js"
@@ -30,7 +30,8 @@
     "mcp",
     "model-context-protocol",
     "openrouter",
-    "jev",
+    "drex",
+    "nace",
     "classification",
     "code-search",
     "bug-localization",
@@ -38,18 +39,16 @@
     "cursor",
     "codex",
     "ai-agent",
-    "decision-models",
-    "clef",
-    "cloudflare"
+    "decision-models"
   ],
   "author": "Gor Ohanyan (https://github.com/GorOhanyan)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GorOhanyan/decisions-mcp.git"
+    "url": "git+https://github.com/nace-ai/decisions-mcp.git"
   },
-  "homepage": "https://github.com/GorOhanyan/decisions-mcp#readme",
+  "homepage": "https://github.com/nace-ai/decisions-mcp#readme",
   "bugs": {
-    "url": "https://github.com/GorOhanyan/decisions-mcp/issues"
+    "url": "https://github.com/nace-ai/decisions-mcp/issues"
   }
 }

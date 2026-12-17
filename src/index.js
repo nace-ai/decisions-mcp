@@ -8,7 +8,7 @@ import { classify, decideFiles, locate, estTokens, formatStats } from "./decisio
 import { config, listDecisionModels } from "./openrouter.js";
 import { env } from "./env.js";
 
-const INSTRUCTIONS = `Scans large amounts of text with a tiny, very cheap decision model on OpenRouter (Jev by default; Clef, Mercury Decide and others work too) so you don't have to read it yourself.
+const INSTRUCTIONS = `Scans large amounts of text with a tiny, very cheap decision model on OpenRouter (Drex by default; any other decision model on OpenRouter works too) so you don't have to read it yourself.
 Decision models don't write text — they score and pick. Use them to narrow down WHERE to look, then read only the lines they point to:
 - locate_in_files: find where something is in many/huge files — the cause of a bug from its symptoms, the code behind a feature, where a setting lives. Returns file:line ranges with probabilities and the top snippets.
 - classify_files: sort many files into your categories.
@@ -31,7 +31,7 @@ const commonShape = {
   model: z
     .string()
     .optional()
-    .describe("Override the OpenRouter decision model for this call, e.g. cloudflare/clef (see list_models)"),
+    .describe("Override the OpenRouter decision model for this call, e.g. nace-ai/drex-max-v2 (see list_models)"),
   dry_run: z.boolean().optional().describe("Only list which files would be scanned and the estimated tokens; no API call"),
 };
 
@@ -159,7 +159,7 @@ server.registerTool(
         windows: r.windows,
         ...(r.failed ? { "failed requests": r.failed } : {}),
       });
-      out.push(``, `---`, `Probabilities are Jev's estimate, not proof: read the code before acting.`, meta + skippedSummary(g.skipped, 5));
+      out.push(``, `---`, `Probabilities are the model's estimate, not proof: read the code before acting.`, meta + skippedSummary(g.skipped, 5));
       return text(out.join("\n"));
     }),
 );

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — 2026-12-17
+
+- The default model is now `nace-ai/drex-max-v2` (Drex Max v2 by Nace) instead of `typesafe/jev-1.13`. Set `DECISIONS_MODEL` to keep another model.
+- `npm run bench` benchmarks only the default model unless you pass `--models`. Results for Drex Max v2 are in `bench/results/2026-12-17.md`.
+
 ## 0.4.0 — 2026-10-14
 
 - Renamed from `jev-offload-mcp` to `decisions-mcp`: the server works with any OpenRouter decision model, not only Jev.
